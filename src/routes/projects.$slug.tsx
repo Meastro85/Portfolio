@@ -29,18 +29,53 @@ function ProjectPage() {
   return (
     <main className="page-width project-detail">
       <Link to="/" hash="work" className="text-link back-link">
-        <span aria-hidden="true">←</span> All selected work
+        <span aria-hidden="true">←</span> All projects/work
       </Link>
-      <div className={`detail-art project-art-${project.color}`}>
-        <span className="detail-art-label">{project.category} · Vincent Verboven</span>
-        <span className="detail-art-title">{project.title}</span>
-        <span className="project-art-shape" aria-hidden="true" />
+      <div
+        className={`detail-art project-art-${project.color}`}
+        style={
+          project.logoGlowColor
+            ? {
+                background: `radial-gradient(circle at 50% 110%, ${project.logoGlowColor}, transparent 58%), #100f0e`,
+              }
+            : undefined
+        }
+      >
+        {project.logo ? (
+          <img className="detail-project-logo" src={project.logo} alt={project.title} />
+        ) : (
+          <span className="detail-art-title">{project.monogram}</span>
+        )}
       </div>
       <div className="detail-content">
         <div>
           <p className="eyebrow">Featured project</p>
           <h1>{project.title}</h1>
           <p className="lead">{project.summary}</p>
+          {(project.githubUrl || project.websiteUrl) && (
+            <div className="project-external-links">
+              {project.githubUrl && (
+                <a
+                  className="button button-secondary"
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on GitHub
+                </a>
+              )}
+              {project.websiteUrl && (
+                <a
+                  className="button button-secondary"
+                  href={project.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit project
+                </a>
+              )}
+            </div>
+          )}
         </div>
         <div className="detail-description">
           {project.details.map((paragraph) => (

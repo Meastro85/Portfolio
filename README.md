@@ -16,4 +16,4 @@ npm start
 
 `PORTFOLIO_AVAILABILITY` -> Verandert availability line op home page
 
-TODO: Replace github en linked provider-root links en de `mailto:` link met eigen URLS en email.
+TODO: Replace github en linkedin provider-root links en de `mailto:` link met eigen URLS en email.

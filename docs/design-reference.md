@@ -19,8 +19,8 @@
 | Almond Hearth | `#EED3BA` | Main text, logo, highlights |
 | Stone | `#C9B8A3` | Secondary text |
 
-Use the dark palette by default. The light theme is an alternate accessible
-presentation of the same brand colors.
+Use the dark palette throughout the portfolio to keep the visual identity,
+logos, and project artwork consistent.
 
 ## Typography
 

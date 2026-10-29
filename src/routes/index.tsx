@@ -3,12 +3,20 @@ import { Suspense, use } from 'react'
 import { z } from 'zod'
 import logoMark from '../../assets/logo-mark.svg?url'
 import type { Project } from '../data/projects'
-import { getAvailability, listProjects } from '../data/projects'
+import { getAvailability, listProjects, projectTags } from '../data/projects'
 
 const searchSchema = z.object({
   query: z.string().trim().max(80).catch('').optional(),
+  tag: z.enum(['all', ...projectTags]).catch('all').optional(),
+  // Keep old category URLs working while the filter now covers all project tags.
   category: z.enum(['all', 'backend', 'dotnet', 'cloud']).catch('all').optional(),
 })
+
+const legacyCategoryTag: Record<string, (typeof projectTags)[number]> = {
+  backend: 'Backend',
+  dotnet: '.NET',
+  cloud: 'Kubernetes',
+}
 
 const skills = [
   { icon: 'C#', name: 'C# / .NET' },
@@ -51,6 +59,10 @@ export const Route = createFileRoute('/')({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({
     query: search.query ?? '',
+    tag:
+      search.tag ??
+      (search.category ? legacyCategoryTag[search.category] : undefined) ??
+      'all',
     category: search.category ?? 'all',
   }),
   loader: ({ deps }) => ({
@@ -167,19 +179,23 @@ function HomePage() {
               maxLength={80}
             />
           </label>
-          <label className="sr-only" htmlFor="category-filter">
-            Filter projects by category
+          <label className="sr-only" htmlFor="tag-filter">
+            Filter projects by tag
           </label>
           <select
-            id="category-filter"
+            id="tag-filter"
             className="category-select"
-            name="category"
-            defaultValue={search.category ?? 'all'}
+            name="tag"
+            defaultValue={
+              search.tag ??
+              (search.category ? legacyCategoryTag[search.category] : undefined) ??
+              'all'
+            }
           >
             <option value="all">All projects</option>
-            <option value="backend">Backend</option>
-            <option value="dotnet">.NET</option>
-            <option value="cloud">Cloud &amp; Kubernetes</option>
+            {projectTags.map((tag) => (
+              <option value={tag} key={tag}>{tag}</option>
+            ))}
           </select>
           <button type="submit" className="button button-secondary">Filter</button>
         </form>
@@ -234,8 +250,20 @@ function ProjectGrid({ promise }: { promise: Promise<Project[]> }) {
             to="/projects/$slug"
             params={{ slug: project.slug }}
             className={`project-art project-art-${project.color}`}
+            style={
+              project.logoGlowColor
+                ? {
+                    background: `radial-gradient(circle at 50% 110%, ${project.logoGlowColor}, transparent 58%), #100f0e`,
+                  }
+                : undefined
+            }
+            aria-label={`View ${project.title} project`}
           >
-            <span className="project-monogram">{project.monogram}</span>
+            {project.logo ? (
+              <img className="project-logo" src={project.logo} alt={project.title} />
+            ) : (
+              <span className="project-monogram">{project.monogram}</span>
+            )}
             <span className="project-art-arrow" aria-hidden="true">↗</span>
           </Link>
           <div className="project-meta">

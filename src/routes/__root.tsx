@@ -7,8 +7,6 @@ import Header from '../components/Header'
 import appCss from '../styles.css?url'
 import favicon from '../../assets/favicon.svg?url'
 
-const THEME_INIT_SCRIPT = `(function(){try{var mode=window.localStorage.getItem('theme');if(mode!=='light'&&mode!=='dark')mode='dark';var root=document.documentElement;root.dataset.theme=mode;root.style.colorScheme=mode;}catch(e){document.documentElement.dataset.theme='dark'}})();`
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -45,9 +43,8 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 import logoMark from '../../assets/logo-mark.svg?url'
-import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
   return (
@@ -24,7 +23,6 @@ export default function Header() {
           </Link>
         </div>
         <div className="nav-actions">
-          <ThemeToggle />
           <Link to="/contact" className="button button-primary nav-cta">
             Get in touch
           </Link>
