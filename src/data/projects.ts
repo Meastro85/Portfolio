@@ -123,5 +123,5 @@ export const getProject = createServerFn({ method: 'GET' })
 export const getAvailability = createServerFn({ method: 'GET' }).handler(
   async () =>
     (await import('node:process')).env.PORTFOLIO_AVAILABILITY?.trim() ||
-    'Open to new opportunities',
+    'Unknown availability. Please contact me for more information.',
 )
