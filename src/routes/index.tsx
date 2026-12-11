@@ -88,32 +88,34 @@ function HomePage() {
 
   return (
     <main>
-      <section className="hero page-width">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" />Backend Software Developer</p>
-          <h1>Vincent<br />Verboven</h1>
-          <p className="hero-description">
-            I build reliable backend systems and scalable software. Focused on
-            clean code, performance and real-world solutions.
-          </p>
-          <div className="hero-actions">
-            <Link to="/" hash="work" className="button button-primary">
-              View projects <span aria-hidden="true">→</span>
-            </Link>
-            <a className="button button-secondary" href="https://github.com/" target="_blank" rel="noreferrer">
-              <GitHubIcon /> GitHub
-            </a>
+      <section className="hero">
+        <div className="hero-inner page-width">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" />Go &amp; .NET Backend Developer</p>
+            <h1>Vincent<br />Verboven</h1>
+            <p className="hero-description">
+              My projects span Go and .NET: a semantic kernel, a dependency-injection
+              library, and a Kubernetes dashboard.
+            </p>
+            <div className="hero-actions">
+              <Link to="/" hash="work" className="button button-primary">
+                View projects <span aria-hidden="true">→</span>
+              </Link>
+              <a className="button button-secondary" href="https://github.com/" target="_blank" rel="noreferrer">
+                <GitHubIcon /> GitHub
+              </a>
+            </div>
           </div>
-        </div>
-        <div className="hero-emblem" aria-hidden="true">
-          <span className="hero-streak streak-one" />
-          <span className="hero-streak streak-two" />
-          <img src={logoMark} alt="" />
-        </div>
-        <div className="availability" aria-label="Availability">
-          <Suspense fallback={<span className="availability-value">Checking availability</span>}>
-            <Availability promise={availability} />
-          </Suspense>
+          <div className="hero-emblem" aria-hidden="true">
+            <span className="hero-streak streak-one" />
+            <span className="hero-streak streak-two" />
+            <img src={logoMark} alt="" />
+          </div>
+          <div className="availability" aria-label="Availability">
+            <Suspense fallback={<span className="availability-value">Checking availability</span>}>
+              <Availability promise={availability} />
+            </Suspense>
+          </div>
         </div>
       </section>
 
