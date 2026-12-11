@@ -78,6 +78,7 @@ function ProjectPage() {
           )}
         </div>
         <div className="detail-description">
+          <h2>Project story</h2>
           {project.details.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
