@@ -11,7 +11,7 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    netlify(),
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
     tailwindcss(),
     tanstackStart(),
     viteReact(),
