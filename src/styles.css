@@ -168,6 +168,16 @@ select:focus-visible {
   margin-left: auto;
 }
 
+.language-select select {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 25px 0 9px;
+  background: var(--obsidian);
+  color: var(--almond);
+  font-size: 12px;
+}
+
 .button {
   min-height: 40px;
   display: inline-flex;
@@ -1067,11 +1077,17 @@ p {
   }
 
   .nav-actions {
-    gap: 4px;
+    gap: 8px;
   }
 
   .nav-cta {
     display: none;
+  }
+
+  .language-select select {
+    min-height: 32px;
+    padding-inline: 7px 21px;
+    font-size: 11px;
   }
 
   .hero-inner {
@@ -1132,25 +1148,26 @@ p {
   }
 
   .nav-wrap {
-    gap: 12px;
+    gap: 8px;
   }
 
   .brand {
-    flex-basis: 38px;
+    flex-basis: 32px;
   }
 
   .brand img {
-    width: 39px;
+    width: 34px;
   }
 
   .nav-links {
     flex: 1;
     justify-content: center;
-    gap: clamp(9px, 3vw, 16px);
+    gap: 6px;
   }
 
   .nav-link {
     font-size: 9px;
+    letter-spacing: 0.04em;
   }
 
   .hero-inner {

@@ -1,16 +1,19 @@
-import { Link } from '@tanstack/react-router'
+import { useRouterState } from '@tanstack/react-router'
 import monochromeLogo from '../../assets/logo-mark-monochrome.svg?url'
+import { copy, getLocale, localizedPath } from '../i18n'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const locale = getLocale(pathname)
 
   return (
     <footer className="site-footer">
-      <Link to="/" className="footer-brand">
+      <a href={localizedPath(locale, '/')} className="footer-brand">
         <img src={monochromeLogo} alt="" />
         <span>Vincent Verboven</span>
-      </Link>
-      <p>© {currentYear} Vincent Verboven. All rights reserved.</p>
+      </a>
+      <p>© {currentYear} Vincent Verboven. {copy[locale].footer}</p>
     </footer>
   )
 }

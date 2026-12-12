@@ -1,18 +1,23 @@
 import {
   createRouter as createTanStackRouter,
-  Link,
+  useRouterState,
 } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
+import { copy, getLocale, localizedPath } from './i18n'
 
 function NotFound() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const locale = getLocale(pathname)
+  const text = copy[locale].notFound
+
   return (
     <main className="page-width content-page">
-      <p className="eyebrow">Page not found</p>
-      <h1>This page doesn’t exist.</h1>
-      <p className="lead">The address may be incorrect, or the page may have moved.</p>
-      <Link to="/" className="button button-primary">
-        Back to home
-      </Link>
+      <p className="eyebrow">{text.label}</p>
+      <h1>{text.title}</h1>
+      <p className="lead">{text.body}</p>
+      <a href={localizedPath(locale, '/')} className="button button-primary">
+        {text.back}
+      </a>
     </main>
   )
 }

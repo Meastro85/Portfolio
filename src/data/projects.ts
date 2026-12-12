@@ -37,6 +37,13 @@ export type Project = {
   tags: ProjectTag[]
   details: string[]
   stack: string[]
+  translations?: {
+    nl: {
+      summary: string
+      details: string[]
+      stack: string[]
+    }
+  }
 }
 
 const projects: Project[] = [
@@ -57,6 +64,17 @@ const projects: Project[] = [
       'The project is still in development. Its biggest challenge so far has been designing the MCP server itself and the foundation the assistant will rely on.',
     ],
     stack: ['Go', 'MCP', 'AI'],
+    translations: {
+      nl: {
+        summary: 'MCP-server in Go voor een persoonlijke AI-assistent.',
+        details: [
+          'Ik ben met Golem begonnen als basis voor een AI-assistent voor mijn bureau, gebouwd met technologie die ik zelf ontwerp en schrijf. Golem is een MCP-server in Go die de assistent met zijn tools moet verbinden.',
+          'Ik koos voor Go omdat ik graag ermee ontwikkel. Ik wil onderzoeken of een Go-implementatie efficiënter kan draaien dan een vergelijkbare C#-MCP-serveromgeving. Die efficiëntie is een doel, geen gemeten resultaat.',
+          'Het project is nog in ontwikkeling. De grootste uitdaging tot nu toe is het ontwerpen van de MCP-server en de basis waarop de assistent zal steunen.',
+        ],
+        stack: ['Go', 'MCP', 'AI'],
+      },
+    },
   },
   {
     slug: 'jump',
@@ -73,6 +91,17 @@ const projects: Project[] = [
       'The project is currently on hold. Its focus was learning and exploring framework design rather than delivering a production library.',
     ],
     stack: ['.NET', 'C#', 'Dependency injection'],
+    translations: {
+      nl: {
+        summary: 'Dependency-injectionframework in C#, geïnspireerd door Java Spring.',
+        details: [
+          'Jump begon als schoolproject: een dependency-injectionframework bouwen in C#, geïnspireerd door Java Spring.',
+          'Ik werkte aan service-registratie met attributen en aan de manier waarop geregistreerde objecten worden bijgehouden. Het ontwerpen van die onderdelen gaf me praktische ervaring met de werking van dependency injection.',
+          'Het project staat momenteel on hold. De focus lag op leren en het verkennen van frameworkontwerp, niet op het opleveren van een productiebibliotheek.',
+        ],
+        stack: ['.NET', 'C#', 'Dependency injection'],
+      },
+    },
   },
   {
     slug: 'k10s',
@@ -92,15 +121,28 @@ const projects: Project[] = [
       'In our use, K10s has performed well on Kubernetes with low resource use and fast responses. These are qualitative observations; no benchmark figures are included here.',
     ],
     stack: ['Go', 'Gin', 'Angular', 'Kubernetes'],
+    translations: {
+      nl: {
+        summary: 'Webinterface voor Kubernetes, gebouwd met Go Gin en Angular.',
+        details: [
+          'K10s begon als innovatieproject op school: Kubernetes onderzoeken en een praktische manier bouwen om ermee te werken.',
+          'Als mede-eigenaar schreef ik de volledige backend in Go en hielp ik mee aan de Angular-frontend en de deployment. De grootste uitdaging was werken met het Kubernetes Go-pakket, dat nauwelijks documentatie had.',
+          'In ons gebruik presteert K10s goed op Kubernetes, met een laag resourcegebruik en snelle reacties. Dit zijn kwalitatieve observaties; hier zijn geen benchmarkcijfers opgenomen.',
+        ],
+        stack: ['Go', 'Gin', 'Angular', 'Kubernetes'],
+      },
+    },
   },
 ]
 
 export const listProjects = createServerFn({ method: 'GET' })
-  .validator((input: unknown) => projectSearchSchema.parse(input))
+  .validator((input: unknown) =>
+    projectSearchSchema.extend({ locale: z.enum(['en', 'nl']).default('en') }).parse(input),
+  )
   .handler(async ({ data }) => {
     const query = data.query.toLocaleLowerCase()
 
-    return projects.filter((project) => {
+    return projects.map((project) => localizeProject(project, data.locale)).filter((project) => {
       const matchesCategory =
         data.category === 'all' || project.category === data.category
       const matchesTag =
@@ -117,14 +159,30 @@ export const listProjects = createServerFn({ method: 'GET' })
 
 export const getProject = createServerFn({ method: 'GET' })
   .validator((input: unknown) =>
-    z.object({ slug: projectSlugSchema }).parse(input),
+    z.object({
+      slug: projectSlugSchema,
+      locale: z.enum(['en', 'nl']).default('en'),
+    }).parse(input),
   )
   .handler(async ({ data }) => {
-    return projects.find((project) => project.slug === data.slug) ?? null
+    const project = projects.find((project) => project.slug === data.slug)
+    return project ? localizeProject(project, data.locale) : null
   })
 
-export const getAvailability = createServerFn({ method: 'GET' }).handler(
-  async () =>
-    (await import('node:process')).env.PORTFOLIO_AVAILABILITY?.trim() ||
-    'Unknown availability. Please contact me for more information.',
-)
+function localizeProject(project: Project, locale: 'en' | 'nl'): Project {
+  const translation = locale === 'nl' ? project.translations?.nl : undefined
+  return translation ? { ...project, ...translation } : project
+}
+
+export const getAvailability = createServerFn({ method: 'GET' })
+  .validator((input: unknown) => z.enum(['en', 'nl']).parse(input))
+  .handler(async ({ data: locale }) => {
+    const env = (await import('node:process')).env
+    const localizedValue = env[`PORTFOLIO_AVAILABILITY_${locale.toUpperCase()}`]?.trim()
+
+    return localizedValue ||
+      env.PORTFOLIO_AVAILABILITY?.trim() ||
+      (locale === 'nl'
+        ? 'Beschikbaarheid onbekend. Neem contact op voor meer informatie.'
+        : 'Unknown availability. Please contact me for more information.')
+  })

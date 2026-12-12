@@ -12,7 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as OverMijRouteImport } from './routes/over-mij'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnContactRouteImport } from './routes/en.contact'
+import { Route as ProjectenSlugRouteImport } from './routes/projecten.$slug'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as EnProjectsSlugRouteImport } from './routes/en.projects.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,43 +36,134 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverMijRoute = OverMijRouteImport.update({
+  id: '/over-mij',
+  path: '/over-mij',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => EnRoute,
+} as any)
+const ProjectenSlugRoute = ProjectenSlugRouteImport.update({
+  id: '/projecten/$slug',
+  path: '/projecten/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const EnProjectsSlugRoute = EnProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => EnRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRouteWithChildren
+  '/over-mij': typeof OverMijRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/projecten/$slug': typeof ProjectenSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/en/': typeof EnIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/over-mij': typeof OverMijRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/projecten/$slug': typeof ProjectenSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/en': typeof EnIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/en': typeof EnRouteWithChildren
+  '/over-mij': typeof OverMijRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/projecten/$slug': typeof ProjectenSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/en/': typeof EnIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/projects/$slug'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/en'
+    | '/over-mij'
+    | '/en/about'
+    | '/en/contact'
+    | '/projecten/$slug'
+    | '/projects/$slug'
+    | '/en/'
+    | '/en/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/projects/$slug'
-  id: '__root__' | '/' | '/about' | '/contact' | '/projects/$slug'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/over-mij'
+    | '/en/about'
+    | '/en/contact'
+    | '/projecten/$slug'
+    | '/projects/$slug'
+    | '/en'
+    | '/en/projects/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/en'
+    | '/over-mij'
+    | '/en/about'
+    | '/en/contact'
+    | '/projecten/$slug'
+    | '/projects/$slug'
+    | '/en/'
+    | '/en/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  EnRoute: typeof EnRouteWithChildren
+  OverMijRoute: typeof OverMijRoute
+  ProjectenSlugRoute: typeof ProjectenSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
 
@@ -92,6 +190,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/over-mij': {
+      id: '/over-mij'
+      path: '/over-mij'
+      fullPath: '/over-mij'
+      preLoaderRoute: typeof OverMijRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/projecten/$slug': {
+      id: '/projecten/$slug'
+      path: '/projecten/$slug'
+      fullPath: '/projecten/$slug'
+      preLoaderRoute: typeof ProjectenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$slug': {
       id: '/projects/$slug'
       path: '/projects/$slug'
@@ -99,13 +239,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/projects/$slug': {
+      id: '/en/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/en/projects/$slug'
+      preLoaderRoute: typeof EnProjectsSlugRouteImport
+      parentRoute: typeof EnRoute
+    }
   }
 }
+
+interface EnRouteChildren {
+  EnAboutRoute: typeof EnAboutRoute
+  EnContactRoute: typeof EnContactRoute
+  EnIndexRoute: typeof EnIndexRoute
+  EnProjectsSlugRoute: typeof EnProjectsSlugRoute
+}
+
+const EnRouteChildren: EnRouteChildren = {
+  EnAboutRoute: EnAboutRoute,
+  EnContactRoute: EnContactRoute,
+  EnIndexRoute: EnIndexRoute,
+  EnProjectsSlugRoute: EnProjectsSlugRoute,
+}
+
+const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  EnRoute: EnRouteWithChildren,
+  OverMijRoute: OverMijRoute,
+  ProjectenSlugRoute: ProjectenSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -10,8 +10,10 @@ import netlify from '@netlify/vite-plugin-tanstack-start'
 const config = defineConfig(({ command, mode }) => {
   if (command === 'serve') {
     const env = loadEnv(mode, process.cwd(), 'PORTFOLIO_')
-    if (env.PORTFOLIO_AVAILABILITY !== undefined) {
-      process.env.PORTFOLIO_AVAILABILITY = env.PORTFOLIO_AVAILABILITY
+    for (const [key, value] of Object.entries(env)) {
+      if (process.env[key] === undefined) {
+        process.env[key] = value
+      }
     }
   }
 
