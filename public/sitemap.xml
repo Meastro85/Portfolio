@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://vincentverboven.be/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/over-mij</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/over-mij" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/about" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/over-mij" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/about" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/contact</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/contact" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/contact" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/projecten/golem</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/golem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/golem" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/projects/golem</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/golem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/golem" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/projecten/jump</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/jump" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/jump" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/projects/jump</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/jump" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/jump" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/projecten/k10s</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/k10s" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/k10s" />
+  </url>
+  <url>
+    <loc>https://vincentverboven.be/en/projects/k10s</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://vincentverboven.be/projecten/k10s" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vincentverboven.be/en/projects/k10s" />
+  </url>
+</urlset>
