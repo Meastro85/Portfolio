@@ -8,10 +8,10 @@ export default function ContactPageView({ locale }: { locale: Locale }) {
       <p className="eyebrow">{text.label}</p>
       <h1>{text.title}</h1>
       <p className="lead">{text.lead}</p>
-      <a className="contact-email" href="mailto:">
+      <a className="contact-email" href="mailto:vincent.verboven85@gmail.com">
         {text.email} <span aria-hidden="true">→</span>
       </a>
-      <p className="contact-note">{text.emailNote}</p>
+      <p className="contact-note"></p>
       <a href={`${localizedPath(locale, '/')}#work`} className="text-link">
         {text.back} <span aria-hidden="true">↗</span>
       </a>

@@ -80,7 +80,7 @@ export default function HomePageView({
               <a href={`${localizedPath(locale, '/')}#work`} className="button button-primary">
                 {text.home.viewProjects} <span aria-hidden="true">→</span>
               </a>
-              <a className="button button-secondary" href="https://github.com/" target="_blank" rel="noreferrer">
+              <a className="button button-secondary" href="https://github.com/Meastro85" target="_blank" rel="noreferrer">
                 <GitHubIcon /> {text.home.github}
               </a>
             </div>
@@ -208,8 +208,8 @@ export default function HomePageView({
               {text.home.sendMessage} <span aria-hidden="true">→</span>
             </a>
             <div className="social-links">
-              <a href="https://github.com/" aria-label={text.home.github} target="_blank" rel="noreferrer"><GitHubIcon /></a>
-              <a href="https://www.linkedin.com/" aria-label={text.home.linkedin} target="_blank" rel="noreferrer"><LinkedInIcon /></a>
+              <a href="https://github.com/Meastro85" aria-label={text.home.github} target="_blank" rel="noreferrer"><GitHubIcon /></a>
+              <a href="https://www.linkedin.com/in/vincent-verboven/" aria-label={text.home.linkedin} target="_blank" rel="noreferrer"><LinkedInIcon /></a>
               <a href={localizedPath(locale, '/contact')} aria-label={text.home.email}><MailIcon /></a>
             </div>
           </div>
