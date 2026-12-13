@@ -84,7 +84,7 @@ export const copy = {
       title: <>Let’s build<br /><em>something great.</em></>,
       lead: 'I’m open to new opportunities, collaborations, or just a good tech chat. Send a message and tell me what you’re working on.',
       email: 'Open email app',
-      emailNote: 'Add your email address to this link before publishing.',
+      emailNote: '',
       back: 'Back to selected work',
     },
     project: {
@@ -154,7 +154,7 @@ export const copy = {
       title: <>Samen iets<br /><em>moois bouwen.</em></>,
       lead: 'Ik sta open voor nieuwe kansen, samenwerkingen of gewoon een goed technisch gesprek. Stuur me een bericht en vertel waar je aan werkt.',
       email: 'Open je e-mailapp',
-      emailNote: 'Voeg je e-mailadres toe aan deze link voordat je de site publiceert.',
+      emailNote: '',
       back: 'Terug naar mijn projecten',
     },
     project: {
