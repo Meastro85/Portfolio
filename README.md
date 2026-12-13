@@ -7,13 +7,25 @@ npm install
 npm run dev
 ```
 
-## Build and run on Node.js
+## Build and run
 
 ```sh
 npm run build
 npm start
 ```
 
-`PORTFOLIO_AVAILABILITY` -> Verandert availability line op home page
+The availability message can be configured with `PORTFOLIO_AVAILABILITY`,
+`PORTFOLIO_AVAILABILITY_NL`, and `PORTFOLIO_AVAILABILITY_EN`.
 
-TODO: Replace github en linkedin provider-root links en de `mailto:` link met eigen URLS en email.
+## Deploy to Fly.io
+
+Install the Fly CLI and authenticate, then create the app from `fly.toml`:
+
+```sh
+fly auth login
+fly launch --no-deploy
+fly deploy
+```
+
+Set availability messages with `fly secrets set` before deploying if you want to
+override the defaults. Local `.env` files are excluded from the Docker build.

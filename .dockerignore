@@ -1,0 +1,11 @@
+node_modules
+.git
+.netlify
+.output
+.tanstack
+.wrangler
+dist
+dist-ssr
+.env
+.env.*
+*.local
