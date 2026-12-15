@@ -12,9 +12,9 @@ const searchSchema = z.object({
 export const Route = createFileRoute('/en/')({
   ssr: true,
   validateSearch: searchSchema,
-  loader: () => ({
-    projects: listProjects({ data: { query: '', tag: 'all', category: 'all', locale: 'en' } }),
-    availability: getAvailability({ data: 'en' }),
+  loader: async () => ({
+    projects: listProjects({ query: '', tag: 'all', category: 'all', locale: 'en' }),
+    availability: await getAvailability('en'),
   }),
   head: () => ({
     meta: [

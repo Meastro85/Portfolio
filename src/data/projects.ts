@@ -1,4 +1,3 @@
-import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
 const categories = ['backend', 'dotnet', 'cloud'] as const
@@ -19,7 +18,15 @@ const projectSearchSchema = z.object({
   tag: z.enum(['all', ...projectTags]).catch('all').default('all'),
   category: z.enum(['all', ...categories]).catch('all').default('all'),
 })
+const localizedProjectSearchSchema = projectSearchSchema.extend({
+  locale: z.enum(['en', 'nl']).default('en'),
+})
 const projectSlugSchema = z.string().regex(/^[a-z0-9-]+$/)
+const projectRequestSchema = z.object({
+  slug: projectSlugSchema,
+  locale: z.enum(['en', 'nl']).default('en'),
+})
+const localeSchema = z.enum(['en', 'nl'])
 
 export type ProjectCategory = (typeof categories)[number]
 
@@ -135,54 +142,54 @@ const projects: Project[] = [
   },
 ]
 
-export const listProjects = createServerFn({ method: 'GET' })
-  .validator((input: unknown) =>
-    projectSearchSchema.extend({ locale: z.enum(['en', 'nl']).default('en') }).parse(input),
-  )
-  .handler(async ({ data }) => {
-    const query = data.query.toLocaleLowerCase()
+export function listProjects(input: unknown) {
+  const data = localizedProjectSearchSchema.parse(input)
+  const query = data.query.toLocaleLowerCase()
 
-    return projects.map((project) => localizeProject(project, data.locale)).filter((project) => {
-      const matchesCategory =
-        data.category === 'all' || project.category === data.category
-      const matchesTag =
-        data.tag === 'all' || project.tags.includes(data.tag)
-      const matchesQuery =
-        query.length === 0 ||
-        `${project.title} ${project.summary} ${project.tags.join(' ')}`
-          .toLocaleLowerCase()
-          .includes(query)
+  return projects.map((project) => localizeProject(project, data.locale)).filter((project) => {
+    const matchesCategory =
+      data.category === 'all' || project.category === data.category
+    const matchesTag =
+      data.tag === 'all' || project.tags.includes(data.tag)
+    const matchesQuery =
+      query.length === 0 ||
+      `${project.title} ${project.summary} ${project.tags.join(' ')}`
+        .toLocaleLowerCase()
+        .includes(query)
 
-      return matchesCategory && matchesTag && matchesQuery
-    })
+    return matchesCategory && matchesTag && matchesQuery
   })
+}
 
-export const getProject = createServerFn({ method: 'GET' })
-  .validator((input: unknown) =>
-    z.object({
-      slug: projectSlugSchema,
-      locale: z.enum(['en', 'nl']).default('en'),
-    }).parse(input),
-  )
-  .handler(async ({ data }) => {
-    const project = projects.find((project) => project.slug === data.slug)
-    return project ? localizeProject(project, data.locale) : null
-  })
+export function getProject(input: unknown) {
+  const data = projectRequestSchema.parse(input)
+  const project = projects.find((project) => project.slug === data.slug)
+  return project ? localizeProject(project, data.locale) : null
+}
 
 function localizeProject(project: Project, locale: 'en' | 'nl'): Project {
   const translation = locale === 'nl' ? project.translations?.nl : undefined
   return translation ? { ...project, ...translation } : project
 }
 
-export const getAvailability = createServerFn({ method: 'GET' })
-  .validator((input: unknown) => z.enum(['en', 'nl']).parse(input))
-  .handler(async ({ data: locale }) => {
-    const env = (await import('node:process')).env
-    const localizedValue = env[`PORTFOLIO_AVAILABILITY_${locale.toUpperCase()}`]?.trim()
+export async function getAvailability(input: unknown) {
+  const locale = localeSchema.parse(input)
+  const env = import.meta.env.SSR
+    ? (await import('node:process')).env
+    : {
+        PORTFOLIO_AVAILABILITY: import.meta.env.PORTFOLIO_AVAILABILITY,
+        PORTFOLIO_AVAILABILITY_NL: import.meta.env.PORTFOLIO_AVAILABILITY_NL,
+        PORTFOLIO_AVAILABILITY_EN: import.meta.env.PORTFOLIO_AVAILABILITY_EN,
+      }
+  const localizedValue = (
+    locale === 'nl'
+      ? env.PORTFOLIO_AVAILABILITY_NL
+      : env.PORTFOLIO_AVAILABILITY_EN
+  )?.trim()
 
-    return localizedValue ||
-      env.PORTFOLIO_AVAILABILITY?.trim() ||
-      (locale === 'nl'
-        ? 'Beschikbaarheid onbekend. Neem contact op voor meer informatie.'
-        : 'Unknown availability. Please contact me for more information.')
-  })
+  return localizedValue ||
+    env.PORTFOLIO_AVAILABILITY?.trim() ||
+    (locale === 'nl'
+      ? 'Beschikbaarheid onbekend. Neem contact op voor meer informatie.'
+      : 'Unknown availability. Please contact me for more information.')
+}

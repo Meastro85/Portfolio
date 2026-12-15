@@ -1,4 +1,4 @@
-import { Suspense, use, useEffect, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useState, type FormEvent, type MouseEvent } from 'react'
 import logoMark from '../../assets/logo-mark.svg?url'
 import type { Project, ProjectTag } from '../data/projects'
 import { projectTags } from '../data/projects'
@@ -13,8 +13,8 @@ type Search = {
 type Props = {
   locale: Locale
   search: Search
-  projects: Promise<Project[]>
-  availability: Promise<string>
+  projects: Project[]
+  availability: string
   onFilterChange: (filters: { query: string; tag: 'all' | ProjectTag }) => void
 }
 
@@ -91,9 +91,7 @@ export default function HomePageView({
             <img src={logoMark} alt="" />
           </div>
           <div className="availability" aria-label={locale === 'nl' ? 'Beschikbaarheid' : 'Availability'}>
-            <Suspense fallback={<span className="availability-value">{text.home.checking}</span>}>
-              <Availability promise={availability} />
-            </Suspense>
+            <span className="availability-value">{availability}</span>
           </div>
         </div>
       </section>
@@ -184,16 +182,14 @@ export default function HomePageView({
           <button type="submit" className="button button-secondary">{text.home.filter}</button>
         </form>
 
-        <Suspense fallback={<ProjectGridSkeleton label={text.home.projectsTitle} />}>
-          <ProjectGrid
-            promise={projects}
-            locale={locale}
-            emptyLabel={text.home.empty}
-            query={search.query ?? ''}
-            tag={selectedTag}
-            category={search.category ?? 'all'}
-          />
-        </Suspense>
+        <ProjectGrid
+          projects={projects}
+          locale={locale}
+          emptyLabel={text.home.empty}
+          query={search.query ?? ''}
+          tag={selectedTag}
+          category={search.category ?? 'all'}
+        />
       </section>
 
       <section className="closing-cta">
@@ -219,13 +215,8 @@ export default function HomePageView({
   )
 }
 
-function Availability({ promise }: { promise: Promise<string> }) {
-  const value = use(promise)
-  return <span className="availability-value">{value}</span>
-}
-
-function ProjectGrid({ promise, locale, emptyLabel, query, tag, category }: {
-  promise: Promise<Project[]>
+function ProjectGrid({ projects: allProjects, locale, emptyLabel, query, tag, category }: {
+  projects: Project[]
   locale: Locale
   emptyLabel: string
   query: string
@@ -233,7 +224,7 @@ function ProjectGrid({ promise, locale, emptyLabel, query, tag, category }: {
   category: NonNullable<Search['category']>
 }) {
   const normalizedQuery = query.toLocaleLowerCase()
-  const projects = use(promise).filter((project) => {
+  const projects = allProjects.filter((project) => {
     const matchesCategory = category === 'all' || project.category === category
     const matchesTag = tag === 'all' || project.tags.includes(tag)
     const matchesQuery =
@@ -286,20 +277,6 @@ function ProjectGrid({ promise, locale, emptyLabel, query, tag, category }: {
           </article>
         )
       })}
-    </div>
-  )
-}
-
-function ProjectGridSkeleton({ label }: { label: string }) {
-  return (
-    <div className="project-grid" aria-label={label}>
-      {[1, 2, 3].map((item) => (
-        <div className="project-skeleton" key={item}>
-          <div className="skeleton-art" />
-          <div className="skeleton-line" />
-          <div className="skeleton-line skeleton-line-short" />
-        </div>
-      ))}
     </div>
   )
 }

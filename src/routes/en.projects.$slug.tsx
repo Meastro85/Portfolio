@@ -5,7 +5,7 @@ import { getProject } from '../data/projects'
 export const Route = createFileRoute('/en/projects/$slug')({
   ssr: true,
   loader: async ({ params }) => {
-    const project = await getProject({ data: { slug: params.slug, locale: 'en' } })
+    const project = getProject({ slug: params.slug, locale: 'en' })
     if (!project) {
       throw notFound()
     }
