@@ -14,12 +14,13 @@ npm run build
 npm start
 ```
 
-The build prerenders the site routes to `.output/public`, which can be published
-to a static host. Project links are discovered during prerendering. The
-availability message can be configured with `PORTFOLIO_AVAILABILITY`,
-`PORTFOLIO_AVAILABILITY_NL`, and `PORTFOLIO_AVAILABILITY_EN`. These values are
-included in the generated pages, so changing them requires a new build for a
-static host. On Fly.io, the server continues to read the values at runtime.
+The availability message can be configured with `PORTFOLIO_AVAILABILITY`,
+`PORTFOLIO_AVAILABILITY_NL`, and `PORTFOLIO_AVAILABILITY_EN`.
+
+## Deploy to GitHub Pages
+
+The `Deploy to GitHub Pages` workflow publishes `.output/public` whenever
+changes are pushed to `main`, or when started manually from the Actions tab.
 
 ## Deploy to Fly.io
 
