@@ -1,10 +1,19 @@
 export type Locale = 'en' | 'nl'
 
+function withoutBasePath(pathname: string) {
+  const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '')
+  if (!basePath) return pathname
+  if (pathname === basePath) return '/'
+  return pathname.startsWith(`${basePath}/`) ? pathname.slice(basePath.length) : pathname
+}
+
 export function getLocale(pathname: string): Locale {
+  pathname = withoutBasePath(pathname)
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'nl'
 }
 
 export function canonicalPath(locale: Locale, pathname: string) {
+  pathname = withoutBasePath(pathname)
   const path =
     locale === 'en'
       ? pathname.replace(/^\/en(?=\/|$)/, '') || '/'
@@ -30,8 +39,11 @@ export function localizedPath(locale: Locale, path: string) {
     }
   }
 
-  const prefix = locale === 'en' ? '/en' : ''
-  return localized === '/' ? prefix || '/' : `${prefix}${localized}`
+  const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '')
+  const prefix = `${basePath}${locale === 'en' ? '/en' : ''}`
+  if (localized !== '/') return `${prefix}${localized}`
+  if (basePath) return `${prefix}/`
+  return prefix || '/'
 }
 
 export const copy = {

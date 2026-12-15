@@ -9,6 +9,7 @@ import { nitro } from 'nitro/vite'
 
 const config = defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'PORTFOLIO_')
+  const pagesBasePath = process.env.PAGES_BASE_PATH?.replace(/\/+$/, '') ?? ''
   const availabilityKeys = [
     'PORTFOLIO_AVAILABILITY',
     'PORTFOLIO_AVAILABILITY_NL',
@@ -29,12 +30,14 @@ const config = defineConfig(({ mode }) => {
   )
 
   return {
+    base: pagesBasePath ? `${pagesBasePath}/` : '/',
     define: availabilityDefines,
     resolve: { tsconfigPaths: true },
     plugins: [
       devtools(),
       tailwindcss(),
       tanstackStart({
+        router: { basepath: pagesBasePath || '/' },
         pages: [
           { path: '/' },
           { path: '/over-mij' },
@@ -46,8 +49,18 @@ const config = defineConfig(({ mode }) => {
           { path: '/projects/golem' },
           { path: '/projects/jump' },
           { path: '/projects/k10s' },
+          { path: '/projecten/golem' },
+          { path: '/projecten/jump' },
+          { path: '/projecten/k10s' },
+          { path: '/en/projects/golem' },
+          { path: '/en/projects/jump' },
+          { path: '/en/projects/k10s' },
         ],
-        prerender: { enabled: true },
+        prerender: {
+          enabled: true,
+          autoStaticPathsDiscovery: false,
+          crawlLinks: false,
+        },
       }),
       nitro(),
       viteReact(),
